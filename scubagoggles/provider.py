@@ -209,8 +209,8 @@ class Provider:
             account.
         :param dns_resolvers: (optional) list of DNS resolvers that should be
             used for DNS queries.
-        :param doh_servers: (optional) list of DoH servers that should be used 
-            for DoH queries.           
+        :param doh_servers: (optional) list of DoH servers that should be used
+            for DoH queries.
         :param skip_doh: (optional) whether or not failed DNS queries should be
             retried over DoH.
         """
@@ -444,11 +444,13 @@ class Provider:
             d['domainName']
             for d in self.list_domains() if d.get('verified', True)
         }
+
         # Get domain aliases
         alias_domains = {
             d['domainAliasName']
             for d in self.list_alias_domains() if d.get('verified', True)
         }
+
         all_domains = base_domains.union(alias_domains)
 
         if len(all_domains) == 0:
